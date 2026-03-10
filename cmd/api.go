@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github/ziadhanii/go-e-commerce/internal/products"
 	"log"
 	"net/http"
 	"time"
@@ -28,6 +29,9 @@ func (app *application) mount() http.Handler {
 		w.Write([]byte("status: ok"))
 	})
 	// http.ListenAndServe(app.config.addr, r)
+
+	productsHandler := products.NewHandler(nil)
+	r.Get("/products", productsHandler.ListProducts)
 	return r
 }
 
