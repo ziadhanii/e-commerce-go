@@ -1,17 +1,28 @@
 package products
 
-import "net/http"
+import (
+	"github/ziadhanii/go-e-commerce/internal/json"
+	"log"
+	"net/http"
+)
 
 type handler struct {
-	service service
+	service Service
 }
 
-func NewHandler(service service) *handler {
+func NewHandler(service Service) *handler {
 	return &handler{service: service}
 }
 
 func (h *handler) ListProducts(w http.ResponseWriter, r *http.Request) {
-	// 1.Call the service to get the list of products
-	// 2.Return the list of products as a response
 
+	products, err := h.service.ListProducts(r.Context())
+
+	if err != nil {
+		log.Println(err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	json.Write(w, http.StatusOK, products)
 }

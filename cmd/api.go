@@ -29,8 +29,8 @@ func (app *application) mount() http.Handler {
 		w.Write([]byte("status: ok"))
 	})
 	// http.ListenAndServe(app.config.addr, r)
-
-	productsHandler := products.NewHandler(nil)
+	productService := products.NewService()
+	productsHandler := products.NewHandler(productService)
 	r.Get("/products", productsHandler.ListProducts)
 	return r
 }
